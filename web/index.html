@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Détecteur de spam SMS</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Console Spark MLlib</p>
+          <h1>Détecteur de spam SMS</h1>
+          <p class="header-copy">Classification opérationnelle des messages SMS avec un modèle MLlib entraîné sur le dataset UCI.</p>
+        </div>
+        <div id="status" class="status status-loading">Démarrage du modèle</div>
+      </header>
+
+      <section class="model-summary" aria-label="Résumé du modèle entraîné">
+        <div class="model-heading">
+          <span id="datasetTag">UCI SMS Spam Collection</span>
+          <strong id="modelName">Naive Bayes</strong>
+        </div>
+        <dl class="metric-strip">
+          <div>
+            <dt>Précision</dt>
+            <dd id="accuracyValue">--%</dd>
+          </div>
+          <div>
+            <dt>F1</dt>
+            <dd id="f1Value">--%</dd>
+          </div>
+          <div>
+            <dt>Messages</dt>
+            <dd id="totalRowsValue">--</dd>
+          </div>
+          <div>
+            <dt>Lignes de test</dt>
+            <dd id="testRowsValue">--</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="workspace" aria-label="Détecteur de spam">
+        <form id="messageForm" class="panel input-panel">
+          <div class="panel-title-row">
+            <div>
+              <label for="messageInput">Message à analyser</label>
+              <span class="panel-kicker">Texte envoyé au pipeline Spark MLlib</span>
+            </div>
+            <button id="clearButton" class="icon-button" type="button" title="Effacer le message">
+              ×
+            </button>
+          </div>
+          <textarea
+            id="messageInput"
+            name="message"
+            rows="10"
+            spellcheck="true"
+          >Congratulations! You have won a free phone. Claim your prize now.</textarea>
+          <div class="action-row">
+            <span class="input-note">Les exemples restent en anglais car le modèle est entraîné sur un corpus anglais.</span>
+            <button id="analyzeButton" class="primary-button" type="submit">
+              Analyser
+            </button>
+          </div>
+        </form>
+
+        <aside class="panel result-panel" aria-live="polite">
+          <div class="panel-title-row">
+            <div>
+              <span>Décision du modèle</span>
+              <span class="panel-kicker">Sortie de classification</span>
+            </div>
+            <span id="modelTag" class="model-tag">Naive Bayes</span>
+          </div>
+
+          <div id="resultBadge" class="result-badge neutral">En attente</div>
+
+          <div class="meter-block">
+            <div class="meter-label-row">
+              <span>Probabilité de spam</span>
+              <strong id="spamScore">--%</strong>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div id="spamMeter" class="meter-fill"></div>
+            </div>
+          </div>
+
+          <dl class="score-grid">
+            <div>
+              <dt>Non-spam</dt>
+              <dd id="hamScore">--%</dd>
+            </div>
+            <div>
+              <dt>Confiance</dt>
+              <dd id="confidenceScore">--%</dd>
+            </div>
+          </dl>
+
+          <dl class="confusion-grid" aria-label="Comptages d’évaluation">
+            <div>
+              <dt>Spams détectés</dt>
+              <dd id="spamCaughtValue">--</dd>
+            </div>
+            <div>
+              <dt>Spams manqués</dt>
+              <dd id="spamMissedValue">--</dd>
+            </div>
+            <div>
+              <dt>Messages légitimes</dt>
+              <dd id="hamCorrectValue">--</dd>
+            </div>
+            <div>
+              <dt>Fausses alertes</dt>
+              <dd id="falseAlarmValue">--</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="samples" aria-label="Messages d’exemple">
+        <span class="samples-label">Exemples rapides</span>
+        <button type="button" data-message="Are we still meeting at the library after class?">
+          Rendez-vous
+        </button>
+        <button type="button" data-message="URGENT! Your bank card is locked. Verify your details now.">
+          Alerte banque
+        </button>
+        <button type="button" data-message="Please send the final report before 5 pm.">
+          Rapport
+        </button>
+        <button type="button" data-message="Win 5000 dollars today, reply WIN to claim your cash prize.">
+          Prix
+        </button>
+      </section>
+    </main>
+  </body>
+</html>

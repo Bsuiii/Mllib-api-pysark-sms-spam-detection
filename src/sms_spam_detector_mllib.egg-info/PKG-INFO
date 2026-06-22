@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: sms-spam-detector-mllib
+Version: 0.1.0
+Summary: SMS spam detector app using Spark MLlib.
+Requires-Python: >=3.10
+Requires-Dist: pyspark>=3.5.0
